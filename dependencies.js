@@ -11,7 +11,7 @@ function checkDependencies(plugins, report) {
             if (errors.length > 0) {
                 messageBox('Dependency check', 'Problems found:\n\n- ' + errors.join('\n- '), 'error-icon');
             } else {
-                activeWindow.appendMessage('Dependency check', 'All registered plugin dependencies are available.', 'message-icon');
+                activeWindow.appendMessage('All registered plugin dependencies are available.', 3);
             }
         };
     }
