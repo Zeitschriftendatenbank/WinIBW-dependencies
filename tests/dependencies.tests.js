@@ -61,3 +61,20 @@ TestRunner.add('dependencies_require_registration', function () {
     TestRunner.assert(!dependenciesTestCheck(plugins).ok,
         'A consumer probe must not replace the dependency registration');
 });
+
+TestRunner.add('dependencies_reload_registry', function () {
+    var oldA = dependenciesTestPlugin('a', [], true);
+    var oldRemoved = dependenciesTestPlugin('removed', [], true);
+    var newA = dependenciesTestPlugin('a', [], true);
+    var plugins = [oldA, oldRemoved, newA];
+    _removePreviouslyCheckedPlugins(plugins, [oldA, oldRemoved]);
+    TestRunner.assert(plugins.length === 1 && plugins[0] === newA,
+        'Reload must replace old registrations and remove unloaded plugins');
+    TestRunner.assert(dependenciesTestCheck(plugins).ok, 'Reloaded plugin should pass');
+
+    var duplicate = dependenciesTestPlugin('a', [], true);
+    plugins.push(duplicate);
+    _removePreviouslyCheckedPlugins(plugins, [oldA, oldRemoved]);
+    TestRunner.assert(dependenciesTestCheck(plugins).errors.indexOf('Duplicate plugin ID: a') !== -1,
+        'Distinct registrations with the same ID must still be reported');
+});

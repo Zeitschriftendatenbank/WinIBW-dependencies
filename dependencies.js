@@ -1,4 +1,17 @@
 var WinIBWPlugins = typeof WinIBWPlugins === 'undefined' ? [] : WinIBWPlugins;
+var WinIBWPreviousPlugins = typeof WinIBWPreviousPlugins === 'undefined' ? [] : WinIBWPreviousPlugins;
+
+function _removePreviouslyCheckedPlugins(plugins, previous) {
+    var i, j;
+    for (i = plugins.length - 1; i >= 0; i--) {
+        for (j = 0; j < previous.length; j++) {
+            if (plugins[i] === previous[j]) {
+                plugins.splice(i, 1);
+                break;
+            }
+        }
+    }
+}
 
 function checkDependencies(plugins, report) {
     var errors = [];
@@ -102,4 +115,8 @@ function checkDependencies(plugins, report) {
     return errors.length === 0;
 }
 
+if (Object.prototype.toString.call(WinIBWPlugins) === '[object Array]') {
+    _removePreviouslyCheckedPlugins(WinIBWPlugins, WinIBWPreviousPlugins);
+    WinIBWPreviousPlugins = WinIBWPlugins.slice(0);
+}
 checkDependencies();

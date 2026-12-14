@@ -16,6 +16,11 @@ verified; test it in WinIBW and adjust the order as necessary. A successful
 check covers only registered plugins: a plugin loaded after the checker, or
 one that never registered and is not required by a registered plugin, cannot
 be detected. The check reports problems but does not stop plugin actions.
+On reload, the checker removes the registration objects from its previous
+automatic check before checking the newly loaded registrations. It must load
+once per reload, after all plugins; distinct new registrations with the same ID
+are still reported as duplicates. After updating from an older checker in an
+already-running session, restart WinIBW once to clear any existing duplicates.
 
 ## Registering a plugin
 
