@@ -14,6 +14,22 @@ function dependenciesTestCheck(plugins) {
     return { ok: result, errors: errors.join('\n') };
 }
 
+TestRunner.add('dependencies_self_registration', function () {
+    var plugin, count = 0, i;
+    for (i = 0; i < WinIBWPlugins.length; i++) {
+        if (WinIBWPlugins[i].id === 'dependencies') {
+            plugin = WinIBWPlugins[i];
+            count++;
+        }
+    }
+    TestRunner.assert(count === 1, 'The checker must register itself exactly once');
+    TestRunner.assert(plugin.isReady() === true, 'The checker APIs must be ready');
+    TestRunner.assert(dependenciesTestCheck([
+        plugin,
+        dependenciesTestPlugin('consumer', [{ id: 'dependencies' }], true)
+    ]).ok, 'A plugin must be able to depend on the checker');
+});
+
 TestRunner.add('dependencies_transitive', function () {
     var plugins = [
         dependenciesTestPlugin('zdb', [{ id: 'misc' }], true),

@@ -145,6 +145,14 @@ function __dependenciesGetWinIBWPlugins() {
 
 if (Object.prototype.toString.call(WinIBWPlugins) === '[object Array]') {
     _removePreviouslyCheckedPlugins(WinIBWPlugins, WinIBWPreviousPlugins);
+    WinIBWPlugins.push({
+        id: 'dependencies',
+        requires: [],
+        isReady: function () {
+            return typeof checkDependencies === 'function' &&
+                typeof getPluginStatusList === 'function';
+        }
+    });
     WinIBWPreviousPlugins = WinIBWPlugins.slice(0);
 }
 checkDependencies();
