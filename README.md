@@ -44,6 +44,13 @@ boolean, and verify the plugin's own APIs. Registration does not require the
 checker to load first. Every dependency must register itself; a consumer's API
 probe is not a substitute.
 
+`getPluginStatusList()` returns registered IDs and their readiness as objects
+with `id` and `installed` fields. The historical `installed` name indicates
+API readiness, not proof of installation: it is `true` or `false` when an
+`isReady` function exists and `null` when it does not. An invalid registry is
+reported in the message bar and returns `null`. Unregistered plugins are not
+included.
+
 The checker reports missing registrations, invalid metadata, unavailable APIs,
 duplicate IDs, and cycles, including transitive dependencies. A missing
 registration may indicate an absent plugin, a load failure, or an older plugin

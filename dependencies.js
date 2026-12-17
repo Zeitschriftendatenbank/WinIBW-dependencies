@@ -115,6 +115,34 @@ function checkDependencies(plugins, report) {
     return errors.length === 0;
 }
 
+function getPluginStatusList(plugins) {
+    var status = [];
+    var plugin, i;
+
+    if (typeof plugins === 'undefined') plugins = WinIBWPlugins;
+    if (Object.prototype.toString.call(plugins) !== '[object Array]') {
+        activeWindow.appendMessage('Plug-in-Register ist kein Array.', 1);
+        return null;
+    }
+
+    for (i = 0; i < plugins.length; i++) {
+        plugin = plugins[i];
+        if (!plugin || typeof plugin.id !== 'string' || plugin.id === '') {
+            activeWindow.appendMessage('Ungültiger Plug-in-Eintrag an Position ' + i + '.', 1);
+            return null;
+        }
+        status.push({
+            id: plugin.id,
+            installed: typeof plugin.isReady === 'function' ? plugin.isReady() === true : null
+        });
+    }
+    return status;
+}
+
+function __dependenciesGetWinIBWPlugins() {
+    utility.sentDataToDialog(WinIBWPlugins.join(','));
+}
+
 if (Object.prototype.toString.call(WinIBWPlugins) === '[object Array]') {
     _removePreviouslyCheckedPlugins(WinIBWPlugins, WinIBWPreviousPlugins);
     WinIBWPreviousPlugins = WinIBWPlugins.slice(0);

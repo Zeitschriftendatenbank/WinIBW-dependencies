@@ -78,3 +78,20 @@ TestRunner.add('dependencies_reload_registry', function () {
     TestRunner.assert(dependenciesTestCheck(plugins).errors.indexOf('Duplicate plugin ID: a') !== -1,
         'Distinct registrations with the same ID must still be reported');
 });
+
+TestRunner.add('dependencies_plugin_status', function () {
+    var plugins = [
+        dependenciesTestPlugin('ready', [], true),
+        dependenciesTestPlugin('not-ready', [], false),
+        { id: 'unknown', requires: [] }
+    ];
+    var status = getPluginStatusList(plugins);
+    TestRunner.assert(status.length === 3, 'Each registration should have a status');
+    TestRunner.assert(status[0].id === 'ready' && status[0].installed === true,
+        'Ready plugin should be reported as ready');
+    TestRunner.assert(status[1].id === 'not-ready' && status[1].installed === false,
+        'Unavailable API should be reported as not ready');
+    TestRunner.assert(status[2].id === 'unknown' && status[2].installed === null,
+        'A missing readiness check should remain unknown');
+    TestRunner.assert(getPluginStatusList([]).length === 0, 'An empty registry should produce an empty list');
+});
